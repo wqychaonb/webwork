@@ -1,0 +1,108 @@
+/* ================= 子页面复用基础样式 ================= */
+@import url('style.css');
+
+/* ================= 子页面特有布局 ================= */
+.header { 
+  text-align: center; 
+  padding: 60px 20px 40px; 
+}
+
+.header h1 { 
+  font-family: var(--font-serif); 
+  font-size: 48px; 
+  font-weight: 400; 
+  letter-spacing: 4px; 
+  margin-bottom: 16px; 
+}
+
+.header p { 
+  color: var(--text-sub); 
+  font-size: 16px; 
+}
+
+.content { 
+  max-width: 1000px; 
+  margin: 0 auto 100px; 
+  padding: 0 20px; 
+  display: flex; 
+  flex-direction: column; 
+  gap: 60px; 
+}
+
+.spot-card { 
+  background: #fff; 
+  border-radius: var(--radius-lg); 
+  overflow: hidden; 
+  border: 1px solid #D8E5EC; 
+  display: flex; 
+  flex-direction: column; 
+  box-shadow: 0 10px 30px rgba(43, 76, 102, 0.05); 
+}
+
+.spot-img { 
+  width: 100%; 
+  height: 400px; 
+  position: relative; 
+  overflow: hidden; 
+}
+
+.spot-img img { 
+  width: 100%; 
+  height: 100%; 
+  object-fit: cover; 
+  transition: transform 0.6s ease; 
+}
+
+.spot-card:hover .spot-img img { 
+  transform: scale(1.05); 
+}
+
+.spot-img::after { 
+  content: ""; 
+  position: absolute; 
+  inset: 0; 
+  background-image: radial-gradient(rgba(43, 76, 102, 0.2) 1px, transparent 1px); 
+  background-size: 4px 4px; 
+  pointer-events: none; 
+}
+
+.spot-info { padding: 40px; }
+.spot-info h2 { font-family: var(--font-serif); font-size: 32px; margin-bottom: 16px; color: #1A2A36; }
+.spot-info p { font-size: 16px; color: var(--text-sub); line-height: 1.8; margin-bottom: 24px; }
+
+.data-grid { 
+  display: flex; 
+  gap: 40px; 
+  border-top: 1px solid #EBF2F5; 
+  padding-top: 24px; 
+}
+
+.data-item { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 4px; 
+}
+
+.data-item .label { font-size: 13px; color: #94A9B5; }
+.data-item .value { font-size: 18px; font-weight: 600; color: #1A2A36; }
+
+.back-btn-wrap { text-align: center; margin-bottom: 80px; }
+
+.back-btn { 
+  display: inline-block; 
+  padding: 12px 32px; 
+  background: #1A2A36; 
+  color: #fff; 
+  text-decoration: none; 
+  border-radius: 50px; 
+  transition: background 0.3s; 
+}
+
+.back-btn:hover { background: #2B4C66; }
+
+@media (max-width: 768px) {
+  .header h1 { font-size: 32px; }
+  .spot-img { height: 250px; }
+  .spot-info { padding: 24px; }
+  .data-grid { flex-wrap: wrap; gap: 20px; }
+}
